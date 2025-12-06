@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>لوحة الإدارة - متجر حسابات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .admin-wrap{max-width:1100px;margin:24px auto;padding:16px}
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:right}
+      .small{font-size:0.9rem;color:var(--muted)}
+      .actions{display:flex;gap:8px}
+      .login-box{max-width:420px;margin:30px auto;background:var(--card);padding:16px;border-radius:10px}
+    </style>
+  </head>
+  <body>
+    <header class="site-header"><div class="wrap"><h1 class="brand">لوحة الإدارة</h1></div></header>
+    <main class="admin-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="small">المستخدم: <strong id="adminName">--</strong></div>
+        <div><button id="adminLogout" class="secondary">تسجيل خروج</button></div>
+      </div>
+      <div id="loginArea" class="login-box" style="display:none">
+        <h3>تسجيل دخول المشرف</h3>
+        <form id="adminLoginForm">
+          <input name="username" placeholder="اسم المستخدم" required />
+          <input name="password" type="password" placeholder="كلمة المرور" required />
+          <div class="buttons"><button type="submit">دخول</button></div>
+        </form>
+      </div>
+
+      <div id="adminUI" style="display:none">
+        <section>
+          <h2>المستخدمون</h2>
+          <table id="usersTable">
+            <thead><tr><th>المعرف</th><th>المستخدم</th><th>الرصيد</th><th>مشرف</th><th>أعمال</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section style="margin-top:18px">
+          <h2>الإعلانات</h2>
+          <table id="listingsTable">
+            <thead><tr><th>المعرف</th><th>العنوان</th><th>اللعبة</th><th>السعر</th><th>البائع</th><th>أعمال</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section style="margin-top:18px">
+          <h2>الطلبات</h2>
+          <table id="ordersTable">
+            <thead><tr><th>المعرف</th><th>المستخدم</th><th>المجموع</th><th>تاريخ</th><th>العناصر</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجر حسابات الألعاب - تجريبي</title>
+    <!-- Modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <h1 class="brand">سوق حسابات الألعاب (تجريبي)</h1>
+            <p class="tag">عرض، إضافة، وشراء حسابات بطريقة تعليمية — لا مدفوعات حقيقية</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <a href="/admin.html" style="color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600">لوحة الإدارة</a>
+            <button id="openCartTop" style="background:rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px">العربة</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap main-grid">
+      <aside class="sidebar">
+        <section class="auth">
+          <div id="userPanel" style="display:none;margin-bottom:12px">
+            <div>مرحباً، <strong id="userName"></strong></div>
+            <div>الرصيد: $<span id="userBalance">0</span></div>
+            <input id="addBalanceAmount" placeholder="المبلغ لإضافته (مثال: 20)" />
+            <div class="buttons" style="margin-top:8px">
+              <button id="addBalanceBtn">أضف رصيد</button>
+              <button id="logoutBtn" style="background:#e53e3e">تسجيل خروج</button>
+            </div>
+          </div>
+
+          <div id="authForms">
+            <form id="loginForm">
+              <h4>تسجيل الدخول</h4>
+              <input name="username" placeholder="اسم المستخدم" required />
+              <input name="password" type="password" placeholder="كلمة المرور" required />
+              <div class="buttons"><button type="submit">دخول</button></div>
+            </form>
+            <hr />
+            <form id="registerForm">
+              <h4>تسجيل جديد</h4>
+              <input name="username" placeholder="اسم المستخدم" required />
+              <input name="password" type="password" placeholder="كلمة المرور" required />
+              <div class="buttons"><button type="submit">تسجيل</button></div>
+            </form>
+          </div>
+        </section>
+        <section class="search">
+          <h3>بحث</h3>
+          <input id="searchInput" placeholder="ابحث باسم اللعبة أو وصف الحساب..." />
+        </section>
+
+        <section class="add-listing">
+          <h3>أضِف إعلانًا (بسيط)</h3>
+          <form id="addListingForm">
+            <input name="title" placeholder="عنوان الإعلان (مثال: حساب LOL ممتاز)" required />
+            <input name="game" placeholder="اسم اللعبة (مثال: League of Legends)" required />
+            <input name="price" placeholder="السعر (مثال: 20)" required />
+            <textarea name="description" rows="3" placeholder="وصف قصير عن الحساب"></textarea>
+            <div class="buttons">
+              <button type="submit">نشر الإعلان</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="cart">
+          <h3>عربة الشراء</h3>
+          <div id="cartSummary">لا توجد منتجات في العربة.</div>
+          <div class="buttons">
+            <button id="checkoutBtn">شراء تجريبي</button>
+            <button id="clearCartBtn">تفريغ العربة</button>
+          </div>
+        </section>
+
+        <section class="legal">
+          <h4>تنبيه مهم</h4>
+          <p>هذا الموقع تجريبي للتعلّم فقط. بيع أو شراء حسابات قد يتعارض مع شروط الألعاب. لا توجد معالجة دفعات حقيقية هنا.</p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="controls">
+          <div id="filters">عرض الكل</div>
+        </div>
+
+        <section id="listings" class="listings-grid" aria-live="polite">
+          <!-- بطاقات الإعلانات ستظهر هنا -->
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>نسخة تعليمية — لا تستخدم في العمليات الحقيقية. اطلب التوجيه إذا أردت ربط خادم أو إضافة بوابة دفع آمنة.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
